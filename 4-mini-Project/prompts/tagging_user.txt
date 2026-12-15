@@ -1,0 +1,7 @@
+Taxonomy (allowed tags):
+{taxonomy}
+
+Paper to classify:
+Title: {title}
+Keywords: {keywords}
+Abstract: {abstract}

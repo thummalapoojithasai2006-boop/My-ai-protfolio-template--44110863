@@ -1,0 +1,6 @@
+Topic tag: {tag}
+
+Papers you may cite (format: [paper_id] (year) title: summary):
+{papers}
+
+Write the literature-survey paragraph for the topic "{tag}".
