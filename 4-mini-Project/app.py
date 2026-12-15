@@ -19,7 +19,7 @@ from groq import APIConnectionError, APIStatusError, Groq, RateLimitError
 # ----------------------------------------------------------------------------
 load_dotenv()  # reads the .env file when running locally
 
-MODEL_NAME = "llama-3.3-70b-versatile"
+MODEL_NAME = "openai/gpt-oss-120b"
 REQUIRED_COLUMNS = ["paper_id", "title", "year", "venue", "abstract", "keywords"]
 DEFAULT_TAXONOMY = [
     "Computer Vision",
