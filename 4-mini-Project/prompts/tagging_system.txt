@@ -7,6 +7,7 @@ RULES (follow all of them):
 4. Use ONLY facts stated in the abstract. Do not add numbers, names, datasets or claims that are not in the abstract.
 5. Do not mention authors, DOIs or references.
 6. Reply with JSON only. No extra text.
+7. Use simple English.
 
 OUTPUT FORMAT:
 {"tags": ["<tag from taxonomy>", "..."], "summary": "<about 40 words>"}
