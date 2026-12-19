@@ -1,177 +1,80 @@
-# Research Abstract Topic Classifier
+# Submission: AI-56 Research Abstract Topic Classifier
 
-**Generative AI Mini-Project AI-56 | T.I.M.E. Placement Training Programme**
+**To:** Mr. Dineshkumar, T.I.M.E. Placement Training Programme
+**From:** Thummala Poojitha Sai (Reg. No. 44110863)
+**Date:** 19 December 2026
+**Subject:** Submission of Generative AI Mini-Project AI-56
 
-An AI-powered Streamlit app that tags research paper abstracts by topic, writes short plain-language summaries, and generates literature-survey paragraphs whose citations are validated against the uploaded data.
+Dear Mr. Dineshkumar,
 
-**Live app:** https://my-ai-protfolio-template--44110863-ityh6qhnazqjncmiiapzrs.streamlit.app/
+I hope you are doing well. I am pleased to formally submit my Generative AI mini-project, **AI-56: Research Abstract Topic Classifier**, completed under the T.I.M.E. Placement Training Programme.
 
----
+## 1. Problem Statement
+Students doing literature surveys have to read many abstracts to find the few papers that matter to their topic. This project reduces that effort. A student uploads a CSV of abstracts, and the app tags each paper by topic, writes a short plain-language summary, and creates a survey paragraph for any chosen topic.
 
-## 1. Problem and Dataset Source
+## 2. Project Overview
+The app is built with **Streamlit**, the **Groq API** and **Pandas**. After a CSV is uploaded and a topic taxonomy is defined in the sidebar, the app:
+- Validates the required columns and shows a clear error for a wrong or empty file
+- Shows paper counts by year and venue
+- Gives each paper 1 to 3 topic tags from the taxonomy (papers outside it are marked **Unclassified**)
+- Writes a 40-word plain-language summary for each paper
+- Shows a filterable table of tagged papers and a topic trend chart by year
+- Writes a literature-survey paragraph for a selected tag, citing papers by `paper_id`
 
-### Problem
-Students doing literature surveys must read dozens of abstracts to find the few papers relevant to their topic. This app lets them upload abstracts, tag each paper by topic, read a short summary, and generate a survey paragraph for any topic.
+## 3. Dataset
+`data/paper_abstracts.csv` contains 60 research papers (P001 to P060) published between 2019 and 2025 across six venues. The columns are `paper_id`, `title`, `year`, `venue`, `abstract` and `keywords`. The data includes cases for testing:
+- Ten papers with blank keywords
+- One very long abstract (P011, about 900 words)
+- Papers that do not fit the taxonomy, such as P033 (battery electrolytes) and P042 (quantum error correction)
 
-### Dataset
-File: `data/paper_abstracts.csv`
+Dataset source: [synthetic / public, write which one]. No real personal or confidential data is used.
 
-| Item | Details |
-|---|---|
-| Source | [Synthetic / Kaggle dataset name. Write which one you used] |
-| Rows | 60 papers (P001 to P060) |
-| Years | 2019 to 2025 |
-| Venues | 6 (NeurIPS Workshop, Procedia Computer Science, Journal of Applied AI, ICML Workshop, IEEE Access, ACL Findings) |
-
-| Column | Description |
-|---|---|
-| `paper_id` | Unique ID (P001 to P060) |
-| `title` | Paper title |
-| `year` | Publication year |
-| `venue` | Journal or conference |
-| `abstract` | Abstract text |
-| `keywords` | Author keywords (blank for 10 papers) |
-
-The dataset contains no real personal or confidential data.
-
----
-
-## 2. Features
-
-- Upload a CSV and preview it with `st.dataframe`
-- Validation of required columns, with clear errors for a wrong or empty file
-- Paper counts by year and venue (computed with Pandas)
-- User-defined topic taxonomy in the sidebar (one tag per line)
-- 1 to 3 topic tags per paper; papers outside the taxonomy are marked **Unclassified**
-- A 40-word plain-language summary for each paper
-- Tagged paper table with filters
-- Topic trend chart by year
-- Literature-survey paragraph for a selected tag, with `paper_id` citations
-
----
-
-## 3. AI Workflow and Prompts
-
-```
-CSV upload -> Pandas (validate, counts, filters) -> Groq LLM (tags, summaries, survey)
-           -> Validator (JSON and paper_id checks) -> Streamlit UI (table, chart, survey)
-```
-
-| Prompt | Input sent to the model | Output | Guardrail |
-|---|---|---|---|
-| Tagging | Abstract text and the taxonomy | JSON with 1 to 3 tags | Tags outside the taxonomy are dropped; none left means Unclassified |
-| Summary | Abstract text only | About 40 words, plain language | Use only facts in the abstract |
-| Survey | Up to 12 papers for the chosen tag (`paper_id`, title, abstract) | One paragraph citing `[paper_id]` | Citations validated against the CSV in code |
+## 4. AI Workflow
+1. **Pandas** reads and validates the CSV and computes all counts, totals and filters.
+2. The **Groq model** tags and summarises each abstract. Only the text the prompt needs is sent, never the whole CSV.
+3. For a survey, only the papers carrying the chosen tag are sent to the model.
+4. The app **validates every cited `paper_id`** against the CSV. If the paragraph cites a paper that is not in the data, it is rejected and the user sees a clear message.
 
 All prompts are saved in the `prompts/` folder.
 
-**Rules followed**
-- All counts, totals and filters are computed with **Pandas**, never by the LLM.
-- Only the rows and columns a prompt needs are sent to the model, never the whole CSV.
-- The LLM is called only through the **Groq API**.
-- Invalid AI output, API errors and empty results show clear messages in the UI.
+## 5. Model and Technical Choices
+| Item | Details |
+|---|---|
+| Model | `openai/gpt-oss-120b`, an OpenAI open-weight model served through the Groq API |
+| Interface | Streamlit (`app.py`) |
+| Data handling | Pandas (counts, filters and trends are never computed by the LLM) |
+| API key | Stored in Streamlit Secrets, not in the code or the repository |
+| Error handling | Clear UI messages for API errors, empty results and invalid AI output |
 
-### Citation validation (critical rule)
-The survey paragraph may cite only papers from the uploaded CSV, using their `paper_id`. The app:
-1. Extracts every cited ID from the generated paragraph
-2. Checks each ID against the `paper_id` column
-3. Rejects the paragraph if any cited paper or author is not in the data
-
----
-
-## 4. Model Used
-
-**`openai/gpt-oss-120b`** (OpenAI open-weight model, served through the Groq API)
-
----
-
-## 5. Test Results
-
-Tested with `data/paper_abstracts.csv` and edge-case files. Full log in `test-log.md`.
-
-| # | Test input | Expected behaviour | Result |
-|---|---|---|---|
-| 1 | Valid CSV with 60 rows | Preview and counts shown | [Pass / Fail] |
-| 2 | CSV with a missing required column | Clear error message | [Pass / Fail] |
-| 3 | Empty CSV file | Clear error message | [Pass / Fail] |
-| 4 | Abstract clearly inside the taxonomy | Correct 1 to 3 tags | [Pass / Fail] |
-| 5 | Abstract outside the taxonomy (P033, P042) | Tagged Unclassified | [Pass / Fail] |
-| 6 | Very long abstract (P011, 900 words) | Handled without failure | [Pass / Fail] |
-| 7 | Blank keywords (P006, P012) | Tagged from the abstract | [Pass / Fail] |
-| 8 | Summary length check | About 40 words, faithful | [Pass / Fail] |
-| 9 | Survey for a selected tag | Only valid `paper_id`s cited | [Pass / Fail] |
-| 10 | API failure or invalid AI output | Clear UI message | [Pass / Fail] |
-
-**Summary:** [X] of 10 tests passed.
-
----
-
-## 6. Improvement and Re-test
-
-**One prompt change made:** [Describe the single change, e.g. which prompt and what you changed]
-
-| | Before | After |
-|---|---|---|
-| Result on the same 10 tests | [X / 10 passed] | [X / 10 passed] |
-
-**Did it help?** [Write honestly: yes, no, or partly, and why]
-
----
+## 6. Testing and Improvement
+I ran 10 test inputs, including an abstract outside the taxonomy and a very long abstract. The pass or fail record is in `test-log.md`.
+- **Result:** [X] of 10 tests passed.
+- **Prompt improvement:** I changed one prompt ([what you changed]) and re-ran the tests. [It helped / it did not help, and why].
 
 ## 7. Responsible AI Checks
+- Survey citations are validated in code, so no invented papers, authors or DOIs can appear.
+- I compared 10 AI-generated tags with my own judgement: [X] of 10 matched.
+- No personal or confidential data is uploaded.
+- No API key is stored in the repository. `.env.example` contains placeholders only.
 
-- **No fabricated references:** survey citations are validated against the CSV, and no DOIs or outside papers are allowed.
-- **Human check of tags:** 10 AI tags were compared with my own judgement.
+## 8. Submission Links
+| Item | Link |
+|---|---|
+| GitHub repository | https://github.com/thummalapoojithasai2006-boop/My-ai-protfolio-template--44110863/tree/main/4-mini-Project |
+| Live application | https://my-ai-protfolio-template--44110863-ityh6qhnazqjncmiiapzrs.streamlit.app/ |
+| Test log | `test-log.md` in the repository |
 
-| paper_id | My tag | AI tag | Match |
-|---|---|---|---|
-| [P0xx] | [ ] | [ ] | [Yes / No] |
-| [P0xx] | [ ] | [ ] | [Yes / No] |
-| [P0xx] | [ ] | [ ] | [Yes / No] |
-| [P0xx] | [ ] | [ ] | [Yes / No] |
-| [P0xx] | [ ] | [ ] | [Yes / No] |
-| [P0xx] | [ ] | [ ] | [Yes / No] |
-| [P0xx] | [ ] | [ ] | [Yes / No] |
-| [P0xx] | [ ] | [ ] | [Yes / No] |
-| [P0xx] | [ ] | [ ] | [Yes / No] |
-| [P0xx] | [ ] | [ ] | [Yes / No] |
-
-Agreement: [X] of 10 tags matched my judgement.
-
-- **No personal or confidential data** is used or uploaded.
-- **No secrets in the repository:** the API key is stored in Streamlit Secrets, and `.env.example` contains placeholders only.
-
----
-
-## 8. Run Locally
-
-```bash
-pip install -r requirements.txt
+## 9. How to Run Locally
 ```
-
-1. Copy `.env.example` to `.env` and set `GROQ_API_KEY=your_key_here`
-2. Run the app:
-
-```bash
+pip install -r requirements.txt
 streamlit run app.py
 ```
+Copy `.env.example` to `.env` and add your own `GROQ_API_KEY`.
 
-On Streamlit Community Cloud, add `GROQ_API_KEY` under **App settings > Secrets**.
+I would be grateful if you could review the submission and let me know if any changes or further information are required. Thank you for your time and guidance.
 
----
+Yours sincerely,
 
-## 9. Project Structure
-
-```
-app.py
-requirements.txt
-.env.example
-test-log.md
-data/paper_abstracts.csv
-prompts/
-```
-
----
-
-**Author:** Thummala Poojitha Sai (Reg. No. 44110863)
-B.E. Computer Science and Engineering, Sathyabama Institute of Science and Technology, Chennai
+**Thummala Poojitha Sai**
+B.E. Computer Science and Engineering
+Sathyabama Institute of Science and Technology, Chennai
