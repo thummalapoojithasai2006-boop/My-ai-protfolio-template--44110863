@@ -1,4 +1,5 @@
-To: Dineshkumar134@gmail.com
+From: Thummala Poojitha Sai <Thummalapoojithasai.2006@gmail.com>
+To: Mr. Dineshkumar <Dineshkumar134@gmail.com>
 Subject: Submission of Generative AI Mini-Project AI-56: Research Abstract Topic Classifier
 Attachment: Research_Abstract_Topic_Classifier.pdf
 
@@ -15,7 +16,7 @@ The application is built with Streamlit, the Groq API and Pandas. A user uploads
 
 Dataset: 60 synthetic paper abstracts (paper_abstracts.csv)
 Model used: openai/gpt-oss-120b (through the Groq API)
-Testing: 10 of 10 tests passed (details in test-log.md)
+Testing: [X] of 10 tests passed (details in test-log.md)
 
 GitHub Repository:
 https://github.com/thummalapoojithasai2006-boop/My-ai-protfolio-template--44110863/tree/main/4-mini-Project
