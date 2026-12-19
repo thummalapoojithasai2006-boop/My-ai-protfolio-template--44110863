@@ -1,5 +1,5 @@
-From: [Your Full Name], [your email address]
-To: Mr. Dineshkumar, [trainer's email address]
+From: [Thummala poojitha Sai], [Thummalapoojithasai.2006@gmail.com]
+To: Mr. Dineshkumar, [Dineshkumar134@ gmail address]
 Date: 19 December 2026
 Subject: Submission of Generative AI Mini-Project AI-56: Research Abstract Topic Classifier
 Attachment: Research_Abstract_Topic_Classifier.pdf
@@ -25,7 +25,7 @@ API errors, empty results and invalid AI output are handled with clear messages 
 
 3. Submission Details
 
-GitHub Repository: [GitHub repository link]
+GitHub Repository: []
 Live Application (Streamlit Community Cloud): [Live app link]
 Model Used: [Groq model name]
 Project Presentation: Attached (PDF)
