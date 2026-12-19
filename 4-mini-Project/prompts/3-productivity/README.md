@@ -25,9 +25,9 @@ API errors, empty results and invalid AI output are handled with clear messages 
 
 3. Submission Details
 
-GitHub Repository: []
-Live Application (Streamlit Community Cloud): [Live app link]
-Model Used: [Groq model name]
+GitHub Repository: [https://github.com/thummalapoojithasai2006-boop/My-ai-protfolio-template--44110863/tree/main/4-mini-Project]
+Live Application (Streamlit Community Cloud): [https://my-ai-protfolio-template--44110863-ityh6qhnazqjncmiiapzrs.streamlit.app/]
+Model Used: [openai/gpt-oss-120b]
 Project Presentation: Attached (PDF)
 
 The README file in the repository documents the problem statement and dataset source, the AI workflow and prompts, test results, the prompt improvement and re-test, and the Responsible AI checks.
@@ -38,9 +38,7 @@ Thank you for your time and guidance.
 
 Yours sincerely,
 
-[Your Full Name]
+[Thummala Poojitha Sai - 44110863]
 B.E. Computer Science and Engineering
 Sathyabama Institute of Science and Technology, Chennai
-Phone: [phone number] | Email: [email address]
-
-Before sending, fill in the bracketed placeholders, attach the PDF, and confirm that your README really contains the sections listed above. I can also turn this into a Word or PDF letter if you want a printable version..
+Phone: [+91 8179876854] | Email: [Thummalapoojithasai.2006@gmail.com]
