@@ -2,7 +2,7 @@
 
 **From:** Thummala Poojitha Sai  
 **Email:** Thummalapoojithasai.2006@gmail.com  
-**To:** Mr. Dineshkumar (Trainer)  
+**To:** Mr. Dineshkumar (DineshKumar@gmail.com)  
 **Date:** 19 December 2026
 
 **Subject:** Submission of Generative AI Mini-Project AI-56: Research Abstract Topic Classifier
